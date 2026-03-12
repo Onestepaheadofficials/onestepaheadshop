@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONE STEP AHEAD — Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@200;300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#06070D;
+  --white:#F0F2FA;
+  --blue-dark:#0A0D1E;
+  --blue-mid:#1A1B5E;
+  --blue-accent:#3030B8;
+  --blue-glow:#6060F0;
+  --purple:#8B30E0;
+  --purple-light:#A855F7;
+  --grad-a:#06070D;
+  --grad-b:#0D0F2A;
+  --grad-c:#1A0A3D;
+  --grad-d:#2040B0;
+  --grad-e:#4488F8;
+  --gray:#8A8FA8;
+  --gray-light:#E8ECF2;
+  --line:rgba(255,255,255,0.07);
+  --line-light:rgba(6,7,13,0.09);
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Outfit',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ─── CURSOR ─── */
+.cur{position:fixed;pointer-events:none;z-index:9999;mix-blend-mode:difference;}
+.cur-dot{
+  width:8px;height:8px;background:var(--white);border-radius:50%;
+  transform:translate(-50%,-50%);transition:width .25s,height .25s;
+}
+.cur-ring{
+  position:fixed;pointer-events:none;z-index:9998;
+  width:36px;height:36px;border:1px solid rgba(255,255,255,.4);
+  border-radius:50%;transform:translate(-50%,-50%);
+  transition:width .35s,height .35s,border-color .35s;
+}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:20px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(to bottom,rgba(8,10,15,.95),transparent);
+  backdrop-filter:blur(0px);
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:18px;letter-spacing:.2em;color:var(--white);text-decoration:none;
+}
+.nav-links{display:flex;gap:36px;align-items:center;}
+.nav-links a{
+  font-size:11px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gray);text-decoration:none;transition:color .25s;
+}
+.nav-links a:hover{color:var(--white);}
+.nav-cart{
+  display:flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--white);text-decoration:none;
+  border:1px solid rgba(255,255,255,.2);padding:8px 18px;
+  transition:border-color .25s,background .25s;
+}
+.nav-cart:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.5);}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;
+}
+/* deep blue gradient bg */
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 55% at 65% 30%, rgba(100,30,200,.55) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 70% at 40% 80%, rgba(40,100,255,.6) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 80% 70%, rgba(60,140,255,.3) 0%, transparent 50%),
+    linear-gradient(170deg, #06070D 0%, #0D0F2A 40%, #06070D 100%);
+  z-index:0;
+}
+.hero-bg-line{
+  position:absolute;inset:0;z-index:1;
+  background:
+    linear-gradient(90deg,transparent 49.9%,rgba(255,255,255,.03) 50%,transparent 50.1%),
+    linear-gradient(transparent 49.9%,rgba(255,255,255,.03) 50%,transparent 50.1%);
+  background-size:80px 80px;
+}
+.hero-left{
+  padding:140px 48px 80px;
+  position:relative;z-index:3;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.hero-eyebrow{
+  font-size:10px;font-weight:400;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--purple-light);margin-bottom:28px;
+  opacity:0;animation:fadeUp .7s .2s forwards;
+  display:flex;align-items:center;gap:12px;
+}
+.hero-eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--purple-light);}
+.hero-h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(64px,9vw,128px);
+  line-height:.92;letter-spacing:.02em;
+  opacity:0;animation:fadeUp .9s .35s forwards;
+}
+.hero-h1 .blue{
+  color:transparent;
+  background:linear-gradient(135deg,#A855F7,#4488F8);
+  -webkit-background-clip:text;background-clip:text;
+}
+.hero-sub{
+  margin-top:32px;
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:13px;font-weight:300;line-height:2;color:var(--gray);
+  max-width:360px;
+  opacity:0;animation:fadeUp .8s .5s forwards;
+}
+.hero-cta-row{
+  margin-top:48px;display:flex;gap:16px;
+  opacity:0;animation:fadeUp .8s .65s forwards;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--black);background:var(--white);
+  padding:15px 32px;text-decoration:none;
+  transition:background .25s,color .25s,transform .2s;
+  position:relative;overflow:hidden;
+}
+.btn-primary:hover{background:var(--blue-glow);color:var(--white);transform:translateY(-1px);}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gray);border:1px solid rgba(255,255,255,.15);
+  padding:15px 32px;text-decoration:none;
+  transition:color .25s,border-color .25s;
+}
+.btn-ghost:hover{color:var(--white);border-color:rgba(255,255,255,.4);}
+
+.hero-right{
+  position:relative;z-index:3;
+  display:flex;align-items:center;justify-content:center;
+  padding:120px 48px 80px;
+  opacity:0;animation:fadeIn 1.2s .3s forwards;
+}
+
+/* ─── HERO PRODUCT ICONS ─── */
+.hero-cards-scene{
+  position:relative;width:340px;height:400px;
+}
+
+/* CARD ICON */
+.icon-card{
+  position:absolute;
+  width:110px;height:154px;
+  border-radius:6px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;padding:16px 12px;
+  box-shadow:0 24px 60px rgba(0,0,0,.6);
+}
+.icon-card svg{flex-shrink:0;}
+.icon-card-label{
+  font-size:8px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  text-align:center;
+}
+
+.card-q{
+  background:linear-gradient(160deg,#1A0A40,#2A1870);
+  border:1px solid rgba(168,85,247,.25);
+  top:20px;left:20px;
+  animation:cardF1 6s ease-in-out infinite;
+}
+.card-j{
+  background:linear-gradient(160deg,#10156A,#0D0F4A);
+  border:1px solid rgba(96,96,240,.15);
+  top:60px;left:150px;
+  animation:cardF2 6s ease-in-out infinite;
+}
+.card-b{
+  background:linear-gradient(160deg,#08091C,#100E30);
+  border:1px solid rgba(255,255,255,.08);
+  top:180px;left:80px;
+  animation:cardF3 6s ease-in-out infinite;
+}
+
+/* ─── QUESTION CARD SVG ICON ─── */
+.svg-cards{width:48px;height:48px;}
+/* ─── JOURNAL SVG ICON ─── */
+.svg-journal{width:44px;height:44px;}
+/* ─── BAG SVG ICON ─── */
+.svg-bag{width:44px;height:48px;}
+
+.hero-scroll-hint{
+  position:absolute;bottom:40px;left:48px;z-index:3;
+  display:flex;align-items:center;gap:12px;
+  font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gray);
+  opacity:0;animation:fadeIn 1s 1.4s forwards;
+}
+.scroll-line{width:40px;height:1px;background:var(--gray);}
+
+/* ─── MARQUEE ─── */
+.marquee-bar{
+  background:linear-gradient(90deg,#06070D,#0D0F2A,#06070D);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  overflow:hidden;padding:12px 0;
+}
+.marquee-track{
+  display:flex;gap:48px;width:max-content;
+  animation:marquee 22s linear infinite;
+}
+.marquee-item{
+  font-size:10px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(255,255,255,.45);white-space:nowrap;
+  display:flex;align-items:center;gap:48px;
+}
+.marquee-item::after{content:'✦';color:var(--blue-glow);font-size:7px;}
+
+/* ─── SECTION HEADERS ─── */
+.sec-label{
+  font-size:9px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--blue-glow);margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-label::before{content:'';display:block;width:20px;height:1px;background:var(--blue-glow);}
+.sec-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(40px,6vw,72px);letter-spacing:.03em;line-height:.95;
+}
+
+/* ─── ABOUT ─── */
+.about{
+  padding:100px 48px;
+  display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:center;
+  border-bottom:1px solid var(--line);
+}
+.about-text{
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:14px;font-weight:300;line-height:2.2;color:var(--gray);
+}
+.about-text strong{color:var(--white);font-weight:400;}
+.about-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:48px;
+}
+.stat{padding:24px;background:rgba(255,255,255,.03);border:1px solid var(--line);}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--blue-glow);line-height:1;}
+.stat-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);margin-top:6px;}
+
+/* ─── BIG SCROLL TEXT ─── */
+.bigscroll{overflow:hidden;padding:48px 0;border-bottom:1px solid var(--line);}
+.bigscroll-track{
+  display:flex;gap:60px;width:max-content;
+  animation:marquee 28s linear infinite reverse;
+}
+.bigscroll-item{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(48px,7vw,80px);
+  letter-spacing:.04em;white-space:nowrap;
+  color:rgba(255,255,255,.05);
+  transition:color .3s;
+}
+.bigscroll-item.hi{color:rgba(59,130,246,.25);}
+
+/* ─── PRODUCTS ─── */
+.products{padding:100px 48px;}
+.products-hd{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  padding-bottom:32px;border-bottom:1px solid var(--line);margin-bottom:0;
+}
+.products-count{
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);
+  text-align:right;line-height:2;
+}
+
+/* product row */
+.prow{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-bottom:1px solid var(--line);
+  min-height:560px;
+  opacity:0;transform:translateY(48px);
+  transition:opacity .8s,transform .8s;
+}
+.prow.vis{opacity:1;transform:translateY(0);}
+.prow:nth-child(even) .pvis{order:2;}
+.prow:nth-child(even) .pinfo{order:1;}
+
+/* product visual */
+.pvis{
+  position:relative;overflow:hidden;min-height:560px;
+  background:var(--blue-dark);
+  display:flex;align-items:center;justify-content:center;
+}
+.pvis-bg{
+  position:absolute;inset:0;
+  transition:transform .9s cubic-bezier(.25,.46,.45,.94);
+}
+.prow:hover .pvis-bg{transform:scale(1.05);}
+
+.pvis-bg-1{background:
+  radial-gradient(ellipse 80% 70% at 40% 30%, rgba(100,30,200,.5) 0%, transparent 55%),
+  radial-gradient(ellipse 70% 80% at 70% 80%, rgba(40,100,255,.45) 0%, transparent 55%),
+  linear-gradient(160deg,#0A0B1E,#06070D);}
+.pvis-bg-2{background:
+  radial-gradient(ellipse 60% 80% at 60% 20%, rgba(60,20,160,.55) 0%, transparent 55%),
+  radial-gradient(ellipse 80% 60% at 30% 80%, rgba(30,60,200,.4) 0%, transparent 55%),
+  linear-gradient(160deg,#090A1C,#06070D);}
+.pvis-bg-3{background:
+  radial-gradient(ellipse 70% 60% at 50% 50%, rgba(50,15,140,.5) 0%, transparent 55%),
+  radial-gradient(ellipse 60% 80% at 70% 80%, rgba(60,120,255,.3) 0%, transparent 55%),
+  linear-gradient(160deg,#080918,#06070D);}
+
+.pvis-icon{position:relative;z-index:2;}
+
+/* ── CARD PICTOGRAM ── */
+.picto-cards{
+  position:relative;width:200px;height:260px;
+}
+.picto-card{
+  position:absolute;
+  width:120px;height:168px;
+  border-radius:8px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:14px;padding:18px;
+  box-shadow:0 20px 60px rgba(0,0,0,.7);
+}
+.picto-card:nth-child(1){
+  background:linear-gradient(145deg,#1A0A40,#2A1870);
+  border:1px solid rgba(168,85,247,.28);
+  top:0;left:0;
+}
+.picto-card:nth-child(2){
+  background:linear-gradient(145deg,#10156A,#0D0F4A);
+  border:1px solid rgba(96,96,240,.22);
+  top:30px;left:45px;
+}
+.picto-card:nth-child(3){
+  background:linear-gradient(145deg,#08091C,#100E30);
+  border:1px solid rgba(255,255,255,.07);
+  top:60px;left:80px;
+}
+.picto-card-lines{width:100%;display:flex;flex-direction:column;gap:7px;}
+.pc-line{height:1px;background:rgba(255,255,255,.25);border-radius:2px;}
+.pc-line:nth-child(1){width:75%;}
+.pc-line:nth-child(2){width:55%;}
+.pc-line:nth-child(3){width:85%;}
+.pc-q-mark{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:28px;color:var(--blue-glow);opacity:.7;
+  line-height:1;
+}
+
+/* ── JOURNAL PICTOGRAM ── */
+.picto-journal{
+  position:relative;width:140px;height:200px;
+  animation:bookF 4s ease-in-out infinite;
+}
+.pj-cover{
+  width:140px;height:200px;
+  background:linear-gradient(160deg,#150A3A,#221570);
+  border-radius:3px 10px 10px 3px;
+  border:1px solid rgba(168,85,247,.25);
+  box-shadow:-6px 0 0 #0D0830, 0 24px 70px rgba(0,0,0,.7);
+  position:relative;overflow:hidden;
+}
+.pj-spine{
+  position:absolute;left:14px;top:20px;bottom:20px;
+  width:1px;background:rgba(168,85,247,.3);
+}
+.pj-pages{
+  position:absolute;left:24px;right:14px;top:32px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.pj-page-line{height:1px;background:rgba(255,255,255,.12);}
+.pj-page-line:nth-child(1){width:78%;}
+.pj-page-line:nth-child(2){width:55%;}
+.pj-page-line:nth-child(3){width:88%;}
+.pj-page-line:nth-child(4){width:45%;}
+.pj-page-line:nth-child(5){width:65%;}
+.pj-title{
+  position:absolute;left:24px;right:14px;top:110px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:11px;letter-spacing:.15em;
+  color:rgba(59,130,246,.6);line-height:1.5;
+}
+.pj-dot{
+  position:absolute;bottom:20px;right:20px;
+  width:20px;height:20px;border-radius:50%;
+  background:radial-gradient(circle,var(--blue-glow),var(--blue-mid));
+  opacity:.5;
+}
+
+/* ── BAG PICTOGRAM ── */
+.picto-bag{
+  position:relative;width:160px;height:210px;
+}
+.pb-handle{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:72px;height:48px;
+  border:2.5px solid rgba(168,85,247,.5);
+  border-bottom:none;border-radius:36px 36px 0 0;
+}
+.pb-body{
+  position:absolute;bottom:0;left:0;right:0;height:170px;
+  background:linear-gradient(160deg,#130A30,#0D0820);
+  border-radius:4px 4px 8px 8px;
+  border:1px solid rgba(96,96,240,.2);
+  box-shadow:0 24px 70px rgba(0,0,0,.6);
+  overflow:hidden;
+}
+.pb-pocket{
+  position:absolute;left:14px;right:14px;top:16px;
+  height:55px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:3px;
+  display:flex;align-items:center;justify-content:center;
+  gap:8px;
+}
+.pb-pocket-icon{
+  width:16px;height:16px;
+  display:flex;align-items:center;justify-content:center;
+}
+.pb-pocket-text{
+  font-size:7px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.3);
+}
+.pb-slots{
+  position:absolute;left:14px;right:14px;bottom:16px;
+  display:flex;gap:6px;
+}
+.pb-slot{
+  flex:1;height:6px;border-radius:2px;
+  background:rgba(59,130,246,.15);
+}
+.pb-slot:nth-child(1){background:rgba(59,130,246,.25);}
+.pb-logo{
+  position:absolute;bottom:48px;right:18px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:8px;letter-spacing:.2em;color:rgba(255,255,255,.15);
+}
+
+/* product info */
+.pinfo{
+  padding:64px;
+  display:flex;flex-direction:column;justify-content:center;
+  background:var(--black);
+}
+.pnum{
+  font-size:9px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--blue-glow);margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.pnum::before{content:'';display:block;width:16px;height:1px;background:var(--blue-glow);}
+.pname{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(32px,4vw,54px);
+  line-height:.95;letter-spacing:.04em;margin-bottom:14px;
+}
+.ptag{
+  font-size:10px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gray);margin-bottom:28px;
+}
+.pdesc{
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:13px;font-weight:300;line-height:2.1;
+  color:var(--gray);max-width:380px;margin-bottom:32px;
+}
+.pfeats{display:flex;flex-direction:column;gap:9px;margin-bottom:36px;}
+.pfeat{
+  font-size:10px;font-weight:400;letter-spacing:.1em;color:rgba(255,255,255,.75);
+  display:flex;align-items:center;gap:10px;
+}
+.pfeat::before{
+  content:'';display:block;width:14px;height:1px;
+  background:var(--blue-glow);flex-shrink:0;
+}
+.pbot{
+  display:flex;align-items:center;gap:28px;
+  padding-top:28px;border-top:1px solid var(--line);
+}
+.pprice{
+  font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:.04em;
+}
+.pprice-unit{
+  font-size:11px;font-weight:300;letter-spacing:.12em;color:var(--gray);margin-left:4px;
+  font-family:'Outfit',sans-serif;
+}
+.btn-order{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--black);
+  background:var(--white);
+  border:1px solid transparent;
+  padding:13px 28px;text-decoration:none;
+  position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .25s;
+  cursor:none;
+}
+.btn-order::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,#A855F7,#4488F8);
+  opacity:0;transition:opacity .35s;
+}
+.btn-order:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(100,80,240,.35);}
+.btn-order:hover::before{opacity:1;}
+.btn-order span{position:relative;z-index:1;transition:color .35s;}
+.btn-order:hover span{color:var(--white);}
+
+/* ─── QUOTE ─── */
+.quote{
+  padding:120px 48px;
+  display:flex;align-items:center;justify-content:center;
+  border-bottom:1px solid var(--line);
+  position:relative;overflow:hidden;
+}
+.quote-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 40%, rgba(110,30,220,.45) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 60% at 30% 80%, rgba(40,100,255,.4) 0%, transparent 55%),
+    linear-gradient(170deg, #06070D 0%, #0D0F2A 50%, #06070D 100%);
+}
+.quote-inner{max-width:1100px;text-align:center;position:relative;z-index:2;}
+.quote-text{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(52px,8.5vw,110px);
+  letter-spacing:.03em;line-height:1.0;margin-bottom:28px;
+  font-weight:900;
+}
+.quote-line{
+  display:inline-block;
+  white-space:nowrap;
+}
+.quote-text .blue{
+  color:transparent;
+  background:linear-gradient(90deg,#A855F7,#60A5FA);
+  -webkit-background-clip:text;background-clip:text;
+}
+.quote-by{
+  font-size:10px;font-weight:400;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--gray);
+}
+
+/* ─── SETS ─── */
+.sets{
+  padding:100px 48px;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(80,20,180,.3) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 20% 80%, rgba(30,80,220,.25) 0%, transparent 55%),
+    linear-gradient(180deg,#0D0F2A 0%,var(--black) 100%);
+  border-bottom:1px solid var(--line);
+}
+.sets-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-top:56px;}
+.set-card{
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--line);
+  padding:48px;
+  position:relative;overflow:hidden;
+  transition:background .35s,border-color .35s;
+}
+.set-card:hover{background:rgba(59,130,246,.06);border-color:rgba(59,130,246,.25);}
+.set-badge{
+  position:absolute;top:48px;right:48px;
+  font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--blue-glow);border:1px solid rgba(59,130,246,.4);padding:4px 10px;
+}
+.set-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:28px;letter-spacing:.06em;margin-bottom:12px;
+}
+.set-items{
+  font-size:11px;font-weight:300;letter-spacing:.1em;color:var(--gray);
+  line-height:2;margin-bottom:32px;
+}
+.set-price{
+  font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:.04em;
+  color:var(--white);
+}
+.set-price-unit{font-size:12px;font-weight:300;color:var(--gray);margin-left:4px;font-family:'Outfit',sans-serif;}
+.btn-set{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--white);background:transparent;
+  border:1px solid rgba(255,255,255,.25);
+  padding:13px 28px;text-decoration:none;margin-top:24px;
+  transition:background .25s,border-color .25s;cursor:none;
+}
+.btn-set:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.5);}
+
+/* ─── ORDER INFO ─── */
+.orderinfo{
+  padding:70px 48px;display:grid;grid-template-columns:repeat(3,1fr);
+  border-bottom:1px solid var(--line);
+}
+.oi{padding:32px;border-right:1px solid var(--line);}
+.oi:last-child{border-right:none;}
+.oi-icon{
+  width:52px;height:52px;margin-bottom:20px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+}
+.oi-title{
+  font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:10px;
+}
+.oi-text{
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:12px;font-weight:300;line-height:2;color:var(--gray);
+}
+
+/* ─── FOOTER ─── */
+footer{
+  padding:48px;display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--line);
+}
+.ft-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.18em;}
+.ft-sub{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);margin-top:5px;}
+.ft-links{display:flex;gap:28px;}
+.ft-links a{
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gray);text-decoration:none;transition:color .25s;
+}
+.ft-links a:hover{color:var(--white);}
+.ft-copy{font-size:10px;color:var(--gray);}
+
+/* ─── ORDER MODAL ─── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(8,10,15,.88);
+  backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .35s;
+  padding:20px;
+}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{
+  background:#0D0B22;
+  border:1px solid rgba(168,85,247,.2);
+  width:100%;max-width:600px;max-height:90vh;
+  overflow-y:auto;
+  position:relative;
+  transform:translateY(30px) scale(.98);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+}
+.modal-overlay.open .modal{transform:translateY(0) scale(1);}
+.modal-header{
+  padding:32px 36px 24px;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:flex-start;justify-content:space-between;
+  position:sticky;top:0;background:#0D0B22;z-index:10;
+}
+.modal-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;letter-spacing:.08em;
+}
+.modal-product-name{
+  font-size:11px;font-weight:300;letter-spacing:.12em;color:var(--purple-light);
+  margin-top:4px;text-transform:uppercase;
+}
+.modal-close{
+  width:36px;height:36px;border:1px solid var(--line);
+  background:transparent;color:var(--gray);
+  font-size:18px;cursor:none;
+  display:flex;align-items:center;justify-content:center;
+  transition:color .2s,border-color .2s;flex-shrink:0;
+}
+.modal-close:hover{color:var(--white);border-color:rgba(255,255,255,.3);}
+
+.modal-body{padding:28px 36px 36px;}
+
+/* steps */
+.step-bar{
+  display:flex;gap:0;margin-bottom:32px;
+  border-bottom:1px solid var(--line);
+}
+.step{
+  flex:1;padding:12px 0;text-align:center;
+  font-size:10px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gray);position:relative;cursor:default;
+  transition:color .25s;
+}
+.step.active{color:var(--white);}
+.step.done{color:var(--blue-glow);}
+.step::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;
+  background:transparent;transition:background .25s;
+}
+.step.active::after{background:var(--blue-glow);}
+.step.done::after{background:var(--blue-accent);}
+
+/* form step panels */
+.step-panel{display:none;}
+.step-panel.active{display:block;}
+
+/* product summary in modal */
+.order-product-row{
+  display:flex;align-items:center;gap:16px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);
+  padding:16px;margin-bottom:24px;
+}
+.opr-thumb{
+  width:56px;height:56px;
+  background:linear-gradient(135deg,#0D2847,#1B3A5C);
+  border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:20px;
+}
+.opr-info{flex:1;}
+.opr-name{font-size:13px;font-weight:500;letter-spacing:.06em;}
+.opr-price{font-size:12px;color:var(--blue-glow);margin-top:3px;}
+
+/* qty */
+.qty-row{display:flex;align-items:center;gap:0;margin-top:8px;}
+.qty-btn{
+  width:32px;height:32px;background:rgba(255,255,255,.05);
+  border:1px solid var(--line);color:var(--white);
+  font-size:16px;cursor:none;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.qty-btn:hover{background:rgba(255,255,255,.1);}
+.qty-val{
+  width:48px;height:32px;
+  background:rgba(255,255,255,.03);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:500;
+}
+
+/* form fields */
+.fgroup{margin-bottom:18px;}
+.flabel{
+  display:block;font-size:10px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gray);margin-bottom:8px;
+}
+.flabel span{color:var(--blue-glow);}
+.finput{
+  width:100%;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  color:var(--white);font-family:'Outfit',sans-serif;font-size:13px;
+  padding:12px 16px;
+  transition:border-color .25s,background .25s;
+  outline:none;
+  appearance:none;
+}
+.finput:focus{border-color:rgba(59,130,246,.6);background:rgba(59,130,246,.05);}
+.finput::placeholder{color:rgba(255,255,255,.2);}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* payment methods */
+.pay-methods{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.pay-option{
+  display:flex;align-items:center;gap:16px;
+  padding:14px 16px;background:rgba(255,255,255,.03);
+  border:1px solid var(--line);cursor:none;
+  transition:border-color .25s,background .25s;
+  position:relative;
+}
+.pay-option:hover{background:rgba(59,130,246,.05);border-color:rgba(59,130,246,.2);}
+.pay-option.selected{background:rgba(59,130,246,.08);border-color:rgba(59,130,246,.4);}
+.pay-radio{
+  width:16px;height:16px;border-radius:50%;
+  border:1px solid var(--gray);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .2s;
+}
+.pay-option.selected .pay-radio{border-color:var(--blue-glow);}
+.pay-radio-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--blue-glow);
+  opacity:0;transition:opacity .2s;
+}
+.pay-option.selected .pay-radio-dot{opacity:1;}
+.pay-name{font-size:13px;font-weight:500;}
+.pay-desc{font-size:11px;color:var(--gray);margin-top:2px;}
+.pay-badge{
+  margin-left:auto;font-size:9px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--blue-glow);border:1px solid rgba(59,130,246,.3);padding:3px 8px;
+}
+
+/* account box */
+.account-box{
+  background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.2);
+  padding:20px;margin-bottom:24px;
+  display:none;
+}
+.account-box.show{display:block;}
+.acc-label{
+  font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--blue-glow);margin-bottom:12px;
+}
+.acc-info{font-size:14px;font-weight:500;line-height:2;}
+.acc-info span{color:var(--blue-glow);}
+.acc-note{font-size:11px;color:var(--gray);margin-top:10px;line-height:1.8;}
+
+/* order summary */
+.summary-box{
+  background:rgba(255,255,255,.03);border:1px solid var(--line);
+  padding:20px;margin-bottom:24px;
+}
+.sum-row{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;padding:8px 0;border-bottom:1px solid var(--line);
+}
+.sum-row:last-child{border-bottom:none;}
+.sum-row.total{font-size:15px;font-weight:500;padding-top:14px;}
+.sum-label{color:var(--gray);}
+.sum-val{font-weight:400;}
+.sum-val.blue{color:var(--blue-glow);}
+
+/* step navigation */
+.step-nav{display:flex;gap:12px;margin-top:24px;}
+.btn-next{
+  flex:1;padding:15px;
+  background:linear-gradient(135deg,#6030C0,#3040B0);
+  border:1px solid rgba(168,85,247,.35);
+  color:var(--white);font-family:'Outfit',sans-serif;
+  font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  cursor:none;transition:transform .2s,box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.btn-next::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,#A855F7,#4488F8);
+  opacity:0;transition:opacity .3s;
+}
+.btn-next:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(100,60,200,.4);}
+.btn-next:hover::before{opacity:1;}
+.btn-next span{position:relative;z-index:1;}
+.btn-back{
+  padding:15px 24px;background:transparent;
+  border:1px solid var(--line);color:var(--gray);
+  font-family:'Outfit',sans-serif;font-size:11px;font-weight:400;
+  letter-spacing:.15em;text-transform:uppercase;cursor:none;
+  transition:color .2s,border-color .2s;
+}
+.btn-back:hover{color:var(--white);border-color:rgba(255,255,255,.3);}
+
+/* ─── CONFIRM SCREEN ─── */
+.confirm-screen{text-align:center;padding:20px 0;}
+.confirm-icon{
+  width:72px;height:72px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue-accent),var(--blue-glow));
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 24px;font-size:32px;
+}
+.confirm-title{
+  font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.08em;margin-bottom:12px;
+}
+.confirm-sub{
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:13px;font-weight:300;line-height:2;color:var(--gray);margin-bottom:32px;
+}
+.confirm-account{
+  background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.25);
+  padding:24px;margin-bottom:24px;text-align:left;
+}
+.ca-title{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue-glow);margin-bottom:14px;}
+.ca-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;}
+.ca-row:last-child{border-bottom:none;}
+.ca-label{color:var(--gray);}
+.ca-val{font-weight:500;}
+.confirm-note{
+  font-size:11px;color:var(--gray);line-height:1.9;
+  background:rgba(255,255,255,.02);border:1px solid var(--line);padding:16px;
+  text-align:left;
+}
+.btn-confirm-close{
+  width:100%;padding:15px;margin-top:20px;
+  background:linear-gradient(135deg,#6030C0,#3040B0);
+  border:1px solid rgba(168,85,247,.35);
+  color:var(--white);font-family:'Outfit',sans-serif;
+  font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  cursor:none;transition:transform .2s;
+}
+.btn-confirm-close:hover{transform:translateY(-1px);}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes pF1{
+  0%,100%{transform:rotate(-10deg) translate(-15px,15px);}
+  50%{transform:rotate(-8deg) translate(-13px,10px);}
+}
+@keyframes pF2{
+  0%,100%{transform:rotate(4deg) translate(0,0);}
+  50%{transform:rotate(5deg) translate(2px,-6px);}
+}
+@keyframes pF3{
+  0%,100%{transform:rotate(-2deg) translate(10px,10px);}
+  50%{transform:rotate(-1deg) translate(8px,4px);}
+}
+@keyframes cardF1{
+  0%,100%{transform:rotate(-10deg) translate(-15px,15px);}
+  50%{transform:rotate(-8deg) translate(-13px,10px);}
+}
+@keyframes cardF2{
+  0%,100%{transform:rotate(4deg) translate(0,0);}
+  50%{transform:rotate(5deg) translate(2px,-6px);}
+}
+@keyframes cardF3{
+  0%,100%{transform:rotate(-2deg) translate(10px,10px);}
+  50%{transform:rotate(-1deg) translate(8px,4px);}
+}
+@keyframes bookF{
+  0%,100%{transform:translateY(0) rotate(-3deg);}
+  50%{transform:translateY(-14px) rotate(-2deg);}
+}
+@keyframes bagF{
+  0%,100%{transform:translateY(0) rotate(2deg);}
+  50%{transform:translateY(-10px) rotate(1deg);}
+}
+
+/* ── WHITE OUTLINE SHIMMER ── */
+@keyframes shimmerBorder{
+  0%  { box-shadow: 0 0 0px 0px rgba(255,255,255,0), inset 0 0 0px 0px rgba(255,255,255,0); border-color: rgba(168,85,247,.28); }
+  30% { box-shadow: 0 0 12px 2px rgba(255,255,255,.18), inset 0 0 6px 0px rgba(255,255,255,.06); border-color: rgba(255,255,255,.75); }
+  55% { box-shadow: 0 0 4px 1px rgba(255,255,255,.07), inset 0 0 2px 0px rgba(255,255,255,.02); border-color: rgba(255,255,255,.25); }
+  100%{ box-shadow: 0 0 0px 0px rgba(255,255,255,0), inset 0 0 0px 0px rgba(255,255,255,0); border-color: rgba(168,85,247,.28); }
+}
+@keyframes shimmerBorder2{
+  0%  { box-shadow: 0 0 0px 0px rgba(255,255,255,0); border-color: rgba(96,96,240,.22); }
+  40% { box-shadow: 0 0 14px 2px rgba(255,255,255,.16), inset 0 0 5px 0px rgba(255,255,255,.05); border-color: rgba(255,255,255,.7); }
+  65% { box-shadow: 0 0 3px 0px rgba(255,255,255,.06); border-color: rgba(255,255,255,.2); }
+  100%{ box-shadow: 0 0 0px 0px rgba(255,255,255,0); border-color: rgba(96,96,240,.22); }
+}
+@keyframes shimmerBorder3{
+  0%  { box-shadow: 0 0 0px 0px rgba(255,255,255,0); border-color: rgba(255,255,255,.07); }
+  50% { box-shadow: 0 0 10px 1px rgba(255,255,255,.13), inset 0 0 4px 0px rgba(255,255,255,.04); border-color: rgba(255,255,255,.55); }
+  80% { box-shadow: 0 0 3px 0px rgba(255,255,255,.05); border-color: rgba(255,255,255,.15); }
+  100%{ box-shadow: 0 0 0px 0px rgba(255,255,255,0); border-color: rgba(255,255,255,.07); }
+}
+@keyframes shimmerJournal{
+  0%  { box-shadow: -6px 0 0 #0D0830, 0 24px 70px rgba(0,0,0,.7); border-color: rgba(168,85,247,.25); }
+  35% { box-shadow: -6px 0 0 rgba(255,255,255,.35), 0 24px 70px rgba(0,0,0,.7), 0 0 14px 2px rgba(255,255,255,.15); border-color: rgba(255,255,255,.8); }
+  60% { box-shadow: -6px 0 0 rgba(255,255,255,.1), 0 24px 70px rgba(0,0,0,.7), 0 0 4px 1px rgba(255,255,255,.05); border-color: rgba(255,255,255,.25); }
+  100%{ box-shadow: -6px 0 0 #0D0830, 0 24px 70px rgba(0,0,0,.7); border-color: rgba(168,85,247,.25); }
+}
+@keyframes shimmerBag{
+  0%  { border-color: rgba(96,96,240,.2); }
+  40% { border-color: rgba(255,255,255,.72); box-shadow: 0 24px 70px rgba(0,0,0,.6), 0 0 12px 2px rgba(255,255,255,.14); }
+  65% { border-color: rgba(255,255,255,.2); }
+  100%{ border-color: rgba(96,96,240,.2); }
+}
+@keyframes shimmerHandle{
+  0%  { border-color: rgba(168,85,247,.5); }
+  40% { border-color: rgba(255,255,255,.85); filter: drop-shadow(0 0 4px rgba(255,255,255,.3)); }
+  65% { border-color: rgba(255,255,255,.25); }
+  100%{ border-color: rgba(168,85,247,.5); }
+}
+
+/* apply shimmer to each card layer with staggered delays */
+.picto-card:nth-child(1){ animation: pF1 5.5s ease-in-out infinite, shimmerBorder 4s ease-in-out 0s infinite; }
+.picto-card:nth-child(2){ animation: pF2 5.5s ease-in-out infinite, shimmerBorder2 4s ease-in-out 1.3s infinite; }
+.picto-card:nth-child(3){ animation: pF3 5.5s ease-in-out infinite, shimmerBorder3 4s ease-in-out 2.5s infinite; }
+.pj-cover{ animation: shimmerJournal 4.5s ease-in-out 0.6s infinite; }
+.picto-bag{ animation: bagF 4.5s ease-in-out infinite; }
+.pb-body{ animation: shimmerBag 4s ease-in-out 0.4s infinite; }
+.pb-handle{ animation: shimmerHandle 4s ease-in-out 1.8s infinite; }
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.vis{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:.1s;}.rd2{transition-delay:.22s;}
+
+/* ════════════════════════════
+   MOBILE RESPONSIVE
+════════════════════════════ */
+@media (max-width: 768px) {
+
+  /* cursor 숨기기 */
+  .cur, .cur-ring { display:none; }
+  body { cursor:auto; }
+
+  /* NAV */
+  nav {
+    padding:16px 20px;
+    background:rgba(6,7,13,.97);
+  }
+  .nav-links { gap:16px; }
+  .nav-links a { font-size:9px; }
+  .nav-cart { padding:7px 12px; font-size:9px; }
+
+  /* HERO */
+  .hero {
+    grid-template-columns:1fr;
+    min-height:100svh;
+  }
+  .hero-left {
+    padding:100px 24px 48px;
+    justify-content:center;
+    order:1;
+  }
+  .hero-h1 { font-size:clamp(56px,16vw,88px); }
+  .hero-sub { font-size:12px; max-width:100%; }
+  .hero-cta-row { flex-direction:column; gap:12px; }
+  .btn-primary, .btn-ghost { width:100%; justify-content:center; padding:14px 24px; }
+
+  .hero-right {
+    order:2;
+    min-height:280px;
+    padding:0;
+  }
+  .hero-cards-scene { width:260px; height:280px; transform:scale(.85); }
+  .hero-scroll-hint { display:none; }
+
+  /* MARQUEE */
+  .marquee-item { font-size:9px; gap:32px; }
+
+  /* ABOUT */
+  .about {
+    grid-template-columns:1fr;
+    gap:40px;
+    padding:64px 24px;
+  }
+  .about-stats { grid-template-columns:repeat(3,1fr); gap:2px; }
+  .stat { padding:16px 12px; }
+  .stat-num { font-size:28px; }
+
+  /* BIGSCROLL */
+  .bigscroll { padding:32px 0; }
+
+  /* PRODUCTS */
+  .products { padding:64px 24px; }
+  .products-hd { flex-direction:column; gap:12px; align-items:flex-start; }
+  .prow {
+    grid-template-columns:1fr;
+    min-height:auto;
+  }
+  .prow:nth-child(even) .pvis { order:1; }
+  .prow:nth-child(even) .pinfo { order:2; }
+  .pvis { min-height:300px; }
+  .pinfo { padding:32px 24px; }
+  .pname { font-size:clamp(28px,8vw,42px); }
+  .pdesc { font-size:12px; max-width:100%; }
+  .pbot { flex-direction:column; align-items:flex-start; gap:16px; }
+  .btn-order { width:100%; justify-content:center; }
+
+  /* picto scale */
+  .picto-cards { transform:scale(.75); transform-origin:center; }
+  .picto-journal { transform:scale(.85); transform-origin:center; }
+  .picto-bag { transform:scale(.85); transform-origin:center; }
+
+  /* QUOTE */
+  .quote { padding:80px 24px; }
+  .quote-inner { max-width:100%; }
+
+  /* SETS */
+  .sets { padding:64px 24px; }
+  .sets-grid { grid-template-columns:1fr; gap:2px; }
+  .set-card { padding:32px 24px; }
+  .set-badge { top:32px; right:24px; }
+  .set-price { font-size:32px; }
+  .btn-set { width:100%; justify-content:center; }
+
+  /* ORDER INFO */
+  .orderinfo {
+    grid-template-columns:1fr;
+    padding:48px 24px;
+  }
+  .oi {
+    border-right:none;
+    border-bottom:1px solid var(--line);
+    padding:24px 0;
+  }
+  .oi:last-child { border-bottom:none; }
+
+  /* FOOTER */
+  footer {
+    flex-direction:column;
+    gap:24px;
+    text-align:center;
+    padding:40px 24px;
+  }
+  .ft-links { justify-content:center; }
+
+  /* MODAL */
+  .modal-overlay { padding:0; align-items:flex-end; }
+  .modal {
+    max-height:92svh;
+    border-radius:16px 16px 0 0;
+    border-bottom:none;
+  }
+  .modal-header { padding:24px 20px 16px; }
+  .modal-body { padding:20px 20px 32px; }
+  .step { font-size:9px; letter-spacing:.1em; padding:10px 4px; }
+  .frow { grid-template-columns:1fr; gap:0; }
+  .pay-option { padding:12px; }
+  .step-nav { flex-direction:column; gap:10px; }
+  .btn-back { width:100%; }
+  .btn-next { width:100%; }
+  .opr-thumb { width:44px; height:44px; font-size:16px; }
+}
+
+@media (max-width: 480px) {
+  .hero-h1 { font-size:clamp(48px,14vw,72px); }
+  .nav-links a:not(.nav-cart) { display:none; }
+  .hero-eyebrow { font-size:9px; }
+  .sec-title { font-size:clamp(32px,10vw,52px); }
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"><div class="cur-dot"></div></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">ONE STEP AHEAD</a>
+  <div class="nav-links">
+    <a href="#products">Shop</a>
+    <a href="#sets">Sets</a>
+    <a href="https://www.instagram.com/onestepahead.mag" target="_blank">Magazine</a>
+    <a href="#products" class="nav-cart">주문하기 →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-line"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">onestepahead.mag</div>
+    <h1 class="hero-h1">
+      ASK<br>
+      YOUR<br>
+      <span class="blue">SELF</span>
+    </h1>
+    <p class="hero-sub">
+      ONE STEP AHEAD의 첫 번째 굿즈 컬렉션.<br>
+      질문 카드, 저널, 리딩백 — 생각을 꺼내고,<br>
+      기록하고, 들고 다니는 세 가지 도구.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#products" class="btn-primary">Shop Now</a>
+      <a href="#sets" class="btn-ghost">Set 구성 보기</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-cards-scene">
+      <div class="icon-card card-q">
+        <svg class="svg-cards" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="8" width="26" height="36" rx="3" fill="none" stroke="rgba(59,130,246,.5)" stroke-width="1.5"/>
+          <rect x="10" y="4" width="26" height="36" rx="3" fill="none" stroke="rgba(59,130,246,.3)" stroke-width="1.5"/>
+          <line x1="10" y1="18" x2="24" y2="18" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
+          <line x1="10" y1="22" x2="20" y2="22" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+          <line x1="10" y1="26" x2="23" y2="26" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+          <circle cx="17" cy="12" r="3" fill="none" stroke="rgba(59,130,246,.6)" stroke-width="1.2"/>
+          <text x="15" y="14" font-size="5" fill="rgba(59,130,246,.8)" font-family="sans-serif" font-weight="600">?</text>
+        </svg>
+        <div class="icon-card-label" style="color:rgba(59,130,246,.8);">Question Cards</div>
+      </div>
+      <div class="icon-card card-j">
+        <svg class="svg-journal" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="4" width="30" height="36" rx="2" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+          <rect x="4" y="6" width="4" height="32" rx="1" fill="rgba(59,130,246,.3)"/>
+          <line x1="12" y1="13" x2="30" y2="13" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+          <line x1="12" y1="17" x2="25" y2="17" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+          <line x1="12" y1="21" x2="29" y2="21" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+          <line x1="12" y1="25" x2="22" y2="25" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+          <line x1="12" y1="29" x2="27" y2="29" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+          <circle cx="35" cy="9" r="4" fill="rgba(59,130,246,.2)" stroke="rgba(59,130,246,.4)" stroke-width="1"/>
+        </svg>
+        <div class="icon-card-label" style="color:rgba(255,255,255,.5);">Journal</div>
+      </div>
+      <div class="icon-card card-b">
+        <svg class="svg-bag" viewBox="0 0 44 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 16 C15 10 29 10 29 16" stroke="rgba(59,130,246,.45)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <rect x="6" y="16" width="32" height="28" rx="3" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/>
+          <rect x="10" y="20" width="24" height="10" rx="2" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+          <line x1="10" y1="36" x2="34" y2="36" stroke="rgba(59,130,246,.2)" stroke-width="1"/>
+          <line x1="10" y1="39" x2="28" y2="39" stroke="rgba(59,130,246,.15)" stroke-width="1"/>
+        </svg>
+        <div class="icon-card-label" style="color:rgba(255,255,255,.35);">Reading Bag</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <div class="marquee-item">Question Cards</div>
+    <div class="marquee-item">Journal</div>
+    <div class="marquee-item">Reading Bag</div>
+    <div class="marquee-item">Ask Yourself Slowly</div>
+    <div class="marquee-item">One Step Ahead</div>
+    <div class="marquee-item">Question Cards</div>
+    <div class="marquee-item">Journal</div>
+    <div class="marquee-item">Reading Bag</div>
+    <div class="marquee-item">Ask Yourself Slowly</div>
+    <div class="marquee-item">One Step Ahead</div>
+    <div class="marquee-item">Question Cards</div>
+    <div class="marquee-item">Journal</div>
+    <div class="marquee-item">Reading Bag</div>
+    <div class="marquee-item">Ask Yourself Slowly</div>
+    <div class="marquee-item">One Step Ahead</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about reveal">
+  <div>
+    <p class="sec-label">About</p>
+    <h2 class="sec-title">THINK.<br>RECORD.<br>CARRY.</h2>
+    <div class="about-stats">
+      <div class="stat"><div class="stat-num">30</div><div class="stat-label">Questions</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Products</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Conversations</div></div>
+    </div>
+  </div>
+  <div>
+    <p class="about-text">
+      ONE STEP AHEAD는 인스타그램 기반 매거진입니다.<br><br>
+      인터뷰, 에세이, 루틴 이야기를 통해<br>
+      <strong>사람들이 자신의 삶을 조금 더 깊이 들여다보도록</strong><br>
+      돕는 콘텐츠를 만들어왔습니다.<br><br>
+      이번 굿즈 컬렉션은 그 연장선입니다.<br>
+      질문 카드, 저널, 가방 — 세 가지 도구가<br>
+      당신의 일상에 조용히 자리 잡기를 바랍니다.
+    </p>
+  </div>
+</section>
+
+<!-- BIG SCROLL TEXT -->
+<div class="bigscroll">
+  <div class="bigscroll-track">
+    <span class="bigscroll-item">ASK</span>
+    <span class="bigscroll-item hi">—</span>
+    <span class="bigscroll-item">THINK</span>
+    <span class="bigscroll-item hi">—</span>
+    <span class="bigscroll-item">RECORD</span>
+    <span class="bigscroll-item hi">—</span>
+    <span class="bigscroll-item">ONE STEP AHEAD</span>
+    <span class="bigscroll-item hi">—</span>
+    <span class="bigscroll-item">ASK</span>
+    <span class="bigscroll-item hi">—</span>
+    <span class="bigscroll-item">THINK</span>
+    <span class="bigscroll-item hi">—</span>
+    <span class="bigscroll-item">RECORD</span>
+    <span class="bigscroll-item hi">—</span>
+    <span class="bigscroll-item">ONE STEP AHEAD</span>
+    <span class="bigscroll-item hi">—</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-hd reveal">
+    <div>
+      <p class="sec-label">The Collection</p>
+      <h2 class="sec-title">SHOP</h2>
+    </div>
+    <div class="products-count">3 Products<br>Free Shipping</div>
+  </div>
+
+  <!-- P1: Question Cards -->
+  <div class="prow" id="pr1">
+    <div class="pvis">
+      <div class="pvis-bg pvis-bg-1"></div>
+      <div class="pvis-icon">
+        <div class="picto-cards">
+          <div class="picto-card">
+            <div class="pc-q-mark">?</div>
+            <div class="picto-card-lines">
+              <div class="pc-line"></div>
+              <div class="pc-line"></div>
+              <div class="pc-line"></div>
+            </div>
+          </div>
+          <div class="picto-card">
+            <div class="pc-q-mark">?</div>
+            <div class="picto-card-lines">
+              <div class="pc-line"></div>
+              <div class="pc-line"></div>
+              <div class="pc-line"></div>
+            </div>
+          </div>
+          <div class="picto-card">
+            <div class="pc-q-mark">?</div>
+            <div class="picto-card-lines">
+              <div class="pc-line"></div>
+              <div class="pc-line"></div>
+              <div class="pc-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pinfo">
+      <div class="pnum">01 / 03</div>
+      <div class="pname">QUESTION<br>CARDS</div>
+      <div class="ptag">Ask yourself slowly</div>
+      <p class="pdesc">카드 한 장을 꺼내 테이블 위에 내려놓는다. 질문을 읽고, 각자 솔직하게 답한다. 평소에는 하지 않던 이야기가 자연스럽게 나오는 순간.</p>
+      <div class="pfeats">
+        <div class="pfeat">질문 카드 30장 구성</div>
+        <div class="pfeat">트럼프 카드 형태 보관 케이스</div>
+        <div class="pfeat">혼자서도, 여럿이서도 사용</div>
+        <div class="pfeat">선물용으로 적합한 패키지</div>
+      </div>
+      <div class="pbot">
+        <div class="pprice">19,000<span class="pprice-unit">KRW</span></div>
+        <button class="btn-order" onclick="openOrder('Question Cards','19,000원','❓')"><span>주문하기 →</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- P2: Journal -->
+  <div class="prow" id="pr2">
+    <div class="pvis">
+      <div class="pvis-bg pvis-bg-2"></div>
+      <div class="pvis-icon">
+        <div class="picto-journal">
+          <div class="pj-cover">
+            <div class="pj-spine"></div>
+            <div class="pj-pages">
+              <div class="pj-page-line"></div>
+              <div class="pj-page-line"></div>
+              <div class="pj-page-line"></div>
+              <div class="pj-page-line"></div>
+              <div class="pj-page-line"></div>
+            </div>
+            <div class="pj-title">ONE STEP<br>AHEAD<br>JOURNAL</div>
+            <div class="pj-dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pinfo">
+      <div class="pnum">02 / 03</div>
+      <div class="pname">OSA<br>JOURNAL</div>
+      <div class="ptag">질문 → 생각 → 기록</div>
+      <p class="pdesc">단순한 일기장이 아니라, 삶의 방향을 생각하는 노트. 각 페이지 상단의 질문을 읽고, 잠시 생각한 후 기록한다.</p>
+      <div class="pfeats">
+        <div class="pfeat">버킷리스트 & 세계지도 페이지</div>
+        <div class="pfeat">루틴 정리 페이지</div>
+        <div class="pfeat">각 페이지 상단 질문 수록</div>
+        <div class="pfeat">자유 기록 페이지 포함</div>
+      </div>
+      <div class="pbot">
+        <div class="pprice">15,900<span class="pprice-unit">KRW</span></div>
+        <button class="btn-order" onclick="openOrder('OSA Journal','15,900원','📓')"><span>주문하기 →</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- P3: Bag -->
+  <div class="prow" id="pr3">
+    <div class="pvis">
+      <div class="pvis-bg pvis-bg-3"></div>
+      <div class="pvis-icon">
+        <div class="picto-bag">
+          <div class="pb-handle"></div>
+          <div class="pb-body">
+            <div class="pb-pocket">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <rect x="1" y="1" width="12" height="12" rx="1" stroke="rgba(59,130,246,.4)" stroke-width="1"/>
+                <line x1="3" y1="5" x2="11" y2="5" stroke="rgba(255,255,255,.2)" stroke-width=".8"/>
+                <line x1="3" y1="7.5" x2="9" y2="7.5" stroke="rgba(255,255,255,.15)" stroke-width=".8"/>
+                <line x1="3" y1="10" x2="10" y2="10" stroke="rgba(255,255,255,.15)" stroke-width=".8"/>
+              </svg>
+              <div class="pb-pocket-text">Carry your thoughts</div>
+            </div>
+            <div class="pb-slots">
+              <div class="pb-slot"></div>
+              <div class="pb-slot"></div>
+              <div class="pb-slot"></div>
+            </div>
+            <div class="pb-logo">OSA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pinfo">
+      <div class="pnum">03 / 03</div>
+      <div class="pname">READING<br>BAG</div>
+      <div class="ptag">Carry your thoughts</div>
+      <p class="pdesc">생각을 기록하는 도구를 깔끔하게 들고 다닐 수 있는 가방. 카드, 저널, 펜이 각각 정리되는 내부 수납 구조.</p>
+      <div class="pfeats">
+        <div class="pfeat">내부 수납 주머니 3개</div>
+        <div class="pfeat">Journal + Cards + 펜 각각 수납</div>
+        <div class="pfeat">A5 노트 수납 가능한 사이즈</div>
+        <div class="pfeat">아이보리 캔버스 소재</div>
+      </div>
+      <div class="pbot">
+        <div class="pprice">29,000<span class="pprice-unit">KRW</span></div>
+        <button class="btn-order" onclick="openOrder('Reading Bag','29,000원','👜')"><span>주문하기 →</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote reveal">
+  <div class="quote-bg"></div>
+  <div class="quote-inner">
+    <p class="quote-text"><span class="quote-line">사람들은 서로에게</span><br><span class="quote-line blue">질문을 하지 않는다.</span></p>
+    <p class="quote-by">ONE STEP AHEAD — onestepahead.mag</p>
+  </div>
+</section>
+
+<!-- SETS -->
+<section class="sets" id="sets">
+  <div class="reveal">
+    <p class="sec-label">Bundle Sets</p>
+    <h2 class="sec-title">SET</h2>
+  </div>
+  <div class="sets-grid">
+    <div class="set-card reveal rd1">
+      <div class="set-badge">Best</div>
+      <div class="set-name">Cards + Journal</div>
+      <div class="set-items">Question Cards (30장)<br>+ OSA Journal</div>
+      <div class="set-price">29,000<span class="set-price-unit">KRW</span></div>
+      <button class="btn-set" onclick="openOrder('Cards + Journal Set','29,000원','📦')">세트 주문하기 →</button>
+    </div>
+    <div class="set-card reveal rd2">
+      <div class="set-badge">Gift</div>
+      <div class="set-name">Reading Bag + Journal</div>
+      <div class="set-items">Reading Bag<br>+ OSA Journal</div>
+      <div class="set-price">39,000<span class="set-price-unit">KRW</span></div>
+      <button class="btn-set" onclick="openOrder('Reading Bag + Journal Set','39,000원','🎁')">세트 주문하기 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER INFO -->
+<section class="orderinfo">
+  <div class="oi reveal">
+    <div class="oi-icon">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <rect x="3" y="5" width="22" height="18" rx="2" stroke="rgba(168,85,247,.6)" stroke-width="1.2"/>
+        <rect x="8" y="2" width="4" height="6" rx="1" fill="none" stroke="rgba(168,85,247,.4)" stroke-width="1"/>
+        <rect x="16" y="2" width="4" height="6" rx="1" fill="none" stroke="rgba(168,85,247,.4)" stroke-width="1"/>
+        <line x1="3" y1="11" x2="25" y2="11" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+        <line x1="8" y1="16" x2="20" y2="16" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+        <line x1="8" y1="19" x2="16" y2="19" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="oi-title">주문 방법</div>
+    <p class="oi-text">상품 선택 후 주문서 작성.<br>무통장입금으로 결제.<br>입금 확인 후 발송.</p>
+  </div>
+  <div class="oi reveal rd1">
+    <div class="oi-icon">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <rect x="2" y="8" width="24" height="16" rx="2" stroke="rgba(96,96,240,.6)" stroke-width="1.2"/>
+        <path d="M2 13 L14 18 L26 13" stroke="rgba(96,96,240,.4)" stroke-width="1"/>
+        <path d="M8 8 L8 4 Q14 1 20 4 L20 8" stroke="rgba(168,85,247,.35)" stroke-width="1" fill="none"/>
+        <line x1="14" y1="18" x2="14" y2="24" stroke="rgba(96,96,240,.2)" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="oi-title">배송 안내</div>
+    <p class="oi-text">입금 확인 후 2~3일 이내<br>CJ대한통운 발송.<br>배송비 무료.</p>
+  </div>
+  <div class="oi reveal rd2">
+    <div class="oi-icon">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <rect x="3" y="10" width="22" height="16" rx="2" stroke="rgba(168,85,247,.6)" stroke-width="1.2"/>
+        <path d="M3 15 L25 15" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+        <path d="M14 10 C14 10 14 4 8 4 C5 4 4 7 4 9 C4 10 6 10 8 10" stroke="rgba(168,85,247,.45)" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <path d="M14 10 C14 10 14 4 20 4 C23 4 24 7 24 9 C24 10 22 10 20 10" stroke="rgba(96,96,240,.45)" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <line x1="14" y1="10" x2="14" y2="26" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="oi-title">선물 포장</div>
+    <p class="oi-text">선물 포장 요청 시<br>메시지 카드와 함께<br>포장해 드립니다.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="ft-logo">ONE STEP AHEAD</div>
+    <div class="ft-sub">@onestepahead.mag</div>
+  </div>
+  <div class="ft-links">
+    <a href="https://www.instagram.com/onestepahead.mag" target="_blank">Instagram</a>
+    <a href="#products">Shop</a>
+    <a href="#sets">Sets</a>
+  </div>
+  <div class="ft-copy">© 2025 ONE STEP AHEAD</div>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     ORDER MODAL
+═══════════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">주문하기</div>
+        <div class="modal-product-name" id="modalProductName">—</div>
+      </div>
+      <button class="modal-close" onclick="closeOrder()">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- STEP BAR -->
+      <div class="step-bar">
+        <div class="step active" id="sTab1">01 상품</div>
+        <div class="step" id="sTab2">02 배송</div>
+        <div class="step" id="sTab3">03 결제</div>
+        <div class="step" id="sTab4">04 확인</div>
+      </div>
+
+      <!-- STEP 1: Product & Qty -->
+      <div class="step-panel active" id="sp1">
+        <div class="order-product-row">
+          <div class="opr-thumb" id="oprThumb">❓</div>
+          <div class="opr-info">
+            <div class="opr-name" id="opr-name">—</div>
+            <div class="opr-price" id="opr-price">—</div>
+          </div>
+        </div>
+        <div class="fgroup">
+          <label class="flabel">수량 <span>*</span></label>
+          <div class="qty-row">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <div class="qty-val" id="qtyVal">1</div>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+        <div class="summary-box">
+          <div class="sum-row">
+            <span class="sum-label">상품 금액</span>
+            <span class="sum-val" id="sumItem">—</span>
+          </div>
+          <div class="sum-row">
+            <span class="sum-label">배송비</span>
+            <span class="sum-val blue">무료</span>
+          </div>
+          <div class="sum-row total">
+            <span class="sum-label">합계</span>
+            <span class="sum-val" id="sumTotal">—</span>
+          </div>
+        </div>
+        <div class="step-nav">
+          <button class="btn-next" onclick="goStep(2)"><span>다음 — 배송 정보 →</span></button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Shipping -->
+      <div class="step-panel" id="sp2">
+        <div class="frow">
+          <div class="fgroup">
+            <label class="flabel">이름 <span>*</span></label>
+            <input class="finput" id="f-name" type="text" placeholder="홍길동">
+          </div>
+          <div class="fgroup">
+            <label class="flabel">연락처 <span>*</span></label>
+            <input class="finput" id="f-phone" type="tel" placeholder="010-0000-0000">
+          </div>
+        </div>
+        <div class="fgroup">
+          <label class="flabel">이메일 <span>*</span></label>
+          <input class="finput" id="f-email" type="email" placeholder="email@example.com">
+        </div>
+        <div class="fgroup">
+          <label class="flabel">우편번호 <span>*</span></label>
+          <input class="finput" id="f-zip" type="text" placeholder="12345" style="max-width:160px;">
+        </div>
+        <div class="fgroup">
+          <label class="flabel">주소 <span>*</span></label>
+          <input class="finput" id="f-addr1" type="text" placeholder="도로명 주소" style="margin-bottom:8px;">
+          <input class="finput" id="f-addr2" type="text" placeholder="상세 주소 (동/호수 등)">
+        </div>
+        <div class="fgroup">
+          <label class="flabel">배송 메모</label>
+          <input class="finput" id="f-memo" type="text" placeholder="부재 시 문 앞에 놓아주세요 등">
+        </div>
+        <div class="fgroup">
+          <label class="flabel">선물 포장</label>
+          <select class="finput" id="f-gift">
+            <option value="no">일반 포장</option>
+            <option value="yes">선물 포장 (메시지 카드 포함)</option>
+          </select>
+        </div>
+        <div class="step-nav">
+          <button class="btn-back" onclick="goStep(1)">← 이전</button>
+          <button class="btn-next" onclick="goStep(3)"><span>다음 — 결제 수단 →</span></button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Payment -->
+      <div class="step-panel" id="sp3">
+        <div class="fgroup">
+          <label class="flabel">결제 수단 선택 <span>*</span></label>
+          <div class="pay-methods">
+            <div class="pay-option selected" onclick="selectPay(this,'bank')">
+              <div class="pay-radio"><div class="pay-radio-dot"></div></div>
+              <div>
+                <div class="pay-name">무통장 입금</div>
+                <div class="pay-desc">계좌이체 후 입금자명 확인</div>
+              </div>
+              <div class="pay-badge">추천</div>
+            </div>
+            <div class="pay-option" onclick="selectPay(this,'kakao')">
+              <div class="pay-radio"><div class="pay-radio-dot"></div></div>
+              <div>
+                <div class="pay-name">카카오페이</div>
+                <div class="pay-desc">카카오톡 앱에서 결제</div>
+              </div>
+            </div>
+            <div class="pay-option" onclick="selectPay(this,'naver')">
+              <div class="pay-radio"><div class="pay-radio-dot"></div></div>
+              <div>
+                <div class="pay-name">네이버페이</div>
+                <div class="pay-desc">네이버 계정으로 간편 결제</div>
+              </div>
+            </div>
+            <div class="pay-option" onclick="selectPay(this,'payco')">
+              <div class="pay-radio"><div class="pay-radio-dot"></div></div>
+              <div>
+                <div class="pay-name">PAYCO</div>
+                <div class="pay-desc">페이코 포인트/카드 결제</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 무통장 계좌 안내 -->
+        <div class="account-box show" id="accountBox">
+          <div class="acc-label">입금 계좌 안내</div>
+          <div class="acc-info">
+            은행: <span>카카오뱅크</span><br>
+            계좌번호: <span>3333-00-0000000</span><br>
+            예금주: <span>홍길동 (ONE STEP AHEAD)</span>
+          </div>
+          <div class="acc-note">
+            ※ 주문 완료 후 72시간 이내 입금 확인이 되지 않을 경우 주문이 자동 취소됩니다.<br>
+            ※ 입금 시 주문자 이름으로 입금해 주세요.
+          </div>
+        </div>
+
+        <!-- 간편결제 안내 -->
+        <div class="account-box" id="easyPayBox">
+          <div class="acc-label">간편결제 안내</div>
+          <div class="acc-info" id="easyPayInfo"></div>
+          <div class="acc-note">※ 현재 간편결제는 인스타그램 DM을 통해 결제 링크를 전달해드립니다. 주문 완료 후 @onestepahead.mag 으로 DM 주세요.</div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel">입금자명 <span>*</span> <span style="color:var(--gray);text-transform:none;letter-spacing:0;">(무통장 입금 시)</span></label>
+          <input class="finput" id="f-depositor" type="text" placeholder="입금자 이름">
+        </div>
+
+        <div class="summary-box">
+          <div class="sum-row">
+            <span class="sum-label">상품</span>
+            <span class="sum-val" id="sumItem2">—</span>
+          </div>
+          <div class="sum-row">
+            <span class="sum-label">수량</span>
+            <span class="sum-val" id="sumQty2">—</span>
+          </div>
+          <div class="sum-row">
+            <span class="sum-label">배송비</span>
+            <span class="sum-val blue">무료</span>
+          </div>
+          <div class="sum-row total">
+            <span class="sum-label">최종 결제 금액</span>
+            <span class="sum-val" id="sumTotal2">—</span>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn-back" onclick="goStep(2)">← 이전</button>
+          <button class="btn-next" onclick="submitOrder()"><span>주문 완료 →</span></button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Confirm -->
+      <div class="step-panel" id="sp4">
+        <div class="confirm-screen">
+          <div class="confirm-icon">✓</div>
+          <div class="confirm-title">주문이 완료되었습니다!</div>
+          <p class="confirm-sub">
+            주문해 주셔서 감사합니다.<br>
+            아래 계좌로 입금 후 주문이 확정됩니다.<br>
+            입금 확인 후 2~3일 이내 발송됩니다.
+          </p>
+          <div class="confirm-account" id="confirmAccount">
+            <div class="ca-title">입금 정보</div>
+            <div class="ca-row"><span class="ca-label">은행</span><span class="ca-val">카카오뱅크</span></div>
+            <div class="ca-row"><span class="ca-label">계좌번호</span><span class="ca-val">3333-00-0000000</span></div>
+            <div class="ca-row"><span class="ca-label">예금주</span><span class="ca-val">홍길동 (ONE STEP AHEAD)</span></div>
+            <div class="ca-row"><span class="ca-label">입금 금액</span><span class="ca-val" id="confirmAmount">—</span></div>
+            <div class="ca-row"><span class="ca-label">입금자명</span><span class="ca-val" id="confirmDepositor">—</span></div>
+          </div>
+          <div class="confirm-note">
+            📦 <strong>배송 안내</strong><br>
+            입금 확인 후 2~3일 이내 CJ대한통운으로 발송됩니다.<br>
+            발송 후 인스타그램 DM으로 운송장 번호를 보내드립니다.<br><br>
+            📱 <strong>문의</strong><br>
+            @onestepahead.mag 인스타그램 DM
+          </div>
+          <button class="btn-confirm-close" onclick="closeOrder()">쇼핑 계속하기</button>
+        </div>
+      </div>
+
+    </div><!-- /modal-body -->
+  </div><!-- /modal -->
+</div><!-- /modal-overlay -->
+
+<script>
+/* ── cursor ── */
+const cur = document.getElementById('cur');
+const ring = document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function tick(){
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cur.children[0].style.width='18px';cur.children[0].style.height='18px';
+    ring.style.width='56px';ring.style.height='56px';ring.style.borderColor='rgba(59,130,246,.7)';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cur.children[0].style.width='8px';cur.children[0].style.height='8px';
+    ring.style.width='36px';ring.style.height='36px';ring.style.borderColor='rgba(255,255,255,.4)';
+  });
+});
+
+/* ── scroll reveal ── */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});
+},{threshold:.1});
+document.querySelectorAll('.reveal,.prow').forEach(el=>io.observe(el));
+
+/* ── parallax ── */
+window.addEventListener('scroll',()=>{
+  const s=window.pageYOffset;
+  const hr=document.querySelector('.hero-right');
+  if(hr&&s<window.innerHeight)hr.style.transform=`translateY(${s*.15}px)`;
+});
+
+/* ════════════════════════════
+   ORDER MODAL LOGIC
+════════════════════════════ */
+let curProduct='', curPrice=0, curQty=1, curPayMethod='bank';
+const PRICES={
+  'Question Cards':19000,
+  'OSA Journal':15900,
+  'Reading Bag':29000,
+  'Cards + Journal Set':29000,
+  'Reading Bag + Journal Set':39000,
+};
+
+function openOrder(name, priceStr, icon){
+  curProduct=name;
+  curPrice=PRICES[name]||0;
+  curQty=1;
+  curPayMethod='bank';
+  document.getElementById('modalProductName').textContent=name;
+  document.getElementById('oprThumb').textContent=icon;
+  document.getElementById('opr-name').textContent=name;
+  document.getElementById('opr-price').textContent=priceStr;
+  updateSummary();
+  goStep(1,true);
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeOrder(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function handleOverlayClick(e){
+  if(e.target===document.getElementById('modalOverlay'))closeOrder();
+}
+function fmt(n){return n.toLocaleString('ko-KR')+'원';}
+function updateSummary(){
+  const total=curPrice*curQty;
+  document.getElementById('qtyVal').textContent=curQty;
+  document.getElementById('sumItem').textContent=fmt(curPrice)+' × '+curQty;
+  document.getElementById('sumTotal').textContent=fmt(total);
+  document.getElementById('sumItem2').textContent=curProduct;
+  document.getElementById('sumQty2').textContent=curQty+'개';
+  document.getElementById('sumTotal2').textContent=fmt(total);
+}
+function changeQty(d){
+  curQty=Math.max(1,Math.min(10,curQty+d));
+  updateSummary();
+}
+
+let curStep=1;
+function goStep(n, init){
+  if(!init){
+    if(n===3&&!validateStep2())return;
+  }
+  curStep=n;
+  for(let i=1;i<=4;i++){
+    const tab=document.getElementById('sTab'+i);
+    const panel=document.getElementById('sp'+i);
+    tab.classList.remove('active','done');
+    panel.classList.remove('active');
+    if(i<n) tab.classList.add('done');
+    else if(i===n){ tab.classList.add('active'); panel.classList.add('active'); }
+  }
+  document.querySelector('.modal').scrollTop=0;
+}
+
+function validateStep2(){
+  const fields=['f-name','f-phone','f-email','f-addr1'];
+  for(const id of fields){
+    const el=document.getElementById(id);
+    if(!el.value.trim()){
+      el.focus();el.style.borderColor='rgba(239,68,68,.6)';
+      setTimeout(()=>el.style.borderColor='',2000);
+      return false;
+    }
+  }
+  return true;
+}
+
+function selectPay(el, method){
+  curPayMethod=method;
+  document.querySelectorAll('.pay-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  const ab=document.getElementById('accountBox');
+  const eb=document.getElementById('easyPayBox');
+  const di=document.getElementById('f-depositor').closest('.fgroup');
+  if(method==='bank'){
+    ab.classList.add('show'); eb.classList.remove('show');
+    di.style.display='block';
+  } else {
+    ab.classList.remove('show'); eb.classList.add('show');
+    const names={kakao:'카카오페이',naver:'네이버페이',payco:'PAYCO'};
+    document.getElementById('easyPayInfo').textContent=
+      names[method]+' 결제 링크는 주문 완료 후 인스타그램 DM으로 발송됩니다.';
+    di.style.display='none';
+  }
+}
+
+function submitOrder(){
+  if(curPayMethod==='bank'){
+    const dep=document.getElementById('f-depositor').value.trim();
+    if(!dep){
+      const el=document.getElementById('f-depositor');
+      el.focus();el.style.borderColor='rgba(239,68,68,.6)';
+      setTimeout(()=>el.style.borderColor='',2000);
+      return;
+    }
+    document.getElementById('confirmDepositor').textContent=dep;
+    document.getElementById('confirmAmount').textContent=fmt(curPrice*curQty);
+    document.getElementById('confirmAccount').style.display='block';
+  } else {
+    document.getElementById('confirmAccount').style.display='none';
+  }
+  goStep(4);
+}
+
+/* close on ESC */
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOrder();});
+</script>
+</body>
+</html>
